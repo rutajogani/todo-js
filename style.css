@@ -1,0 +1,272 @@
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   COLORS
+========================= */
+
+:root {
+    --primary: #8565b5;
+    --primary-dark: #704c9e;
+    --background: #f6f3fa;
+    --text: #382e48;
+    --muted: #94899f;
+    --border: #e9e2f0;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 10%, #eee5fa, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e8e0f5, transparent 35%),
+        var(--background);
+
+    color: var(--text);
+}
+
+/* =========================
+   TODO CONTAINER
+========================= */
+
+.todo-container {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    border: 1px solid #ffffff;
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 45px rgba(65, 43, 91, 0.09),
+        0 3px 10px rgba(65, 43, 91, 0.03);
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.todo-container h1 {
+    color: #453457;
+
+    font-size: 2rem;
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 30px;
+}
+
+/* =========================
+   INPUT FIELD
+========================= */
+
+#todo-input {
+    width: 75%;
+    height: 48px;
+
+    padding: 10px 15px;
+
+    background: #faf9fc;
+
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+#todo-input:focus {
+    background: #ffffff;
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(133, 101, 181, 0.1);
+}
+
+#todo-input::placeholder {
+    color: #aaa0b5;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+#time {
+    height: 48px;
+
+    padding: 0 22px;
+
+    background: linear-gradient(135deg, #9273c0, #7654a8);
+
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 5px 14px rgba(133, 101, 181, 0.18);
+}
+
+#time:hover {
+    background: linear-gradient(135deg, #8060b0, #684594);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(133, 101, 181, 0.25);
+}
+
+#time:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   TODO LIST
+========================= */
+
+#todo-list {
+    width: 100%;
+
+    margin-top: 30px;
+
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    text-align: left;
+}
+
+/* =========================
+   TODO ITEMS
+========================= */
+
+#todo-list li {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    background: #faf8fc;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    color: #514362;
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+#todo-list li:hover {
+    background: #f3eef9;
+
+    border-color: #d8c8e9;
+
+    transform: translateX(3px);
+}
+
+/* =========================
+   BUTTONS INSIDE LIST
+========================= */
+
+#todo-list button {
+    padding: 7px 12px;
+
+    background: #eee6f7;
+
+    color: #704c9e;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+#todo-list button:hover {
+    background: #8565b5;
+    color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .todo-container {
+        padding: 25px 20px;
+    }
+
+    .todo-container h1 {
+        font-size: 1.7rem;
+    }
+
+    #todo-input {
+        width: 70%;
+    }
+
+    #time {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .todo-container h1 {
+        font-size: 1.45rem;
+    }
+
+    #todo-input {
+        width: 68%;
+    }
+
+    #time {
+        padding: 0 12px;
+    }
+}
